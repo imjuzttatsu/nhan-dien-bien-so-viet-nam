@@ -1,0 +1,21 @@
+# Core
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.0.0
+
+# Computer Vision
+opencv-python>=4.8.0
+Pillow>=10.0.0
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Tracking
+filterpy>=1.4.5
+scipy>=1.10.0
+
+# Video
+imageio-ffmpeg>=0.4.9
+
+# UI
+PyQt6>=6.4.0
+pytablericons>=1.0.0
