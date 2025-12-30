@@ -232,18 +232,24 @@ class UnifiedProcessor:
                                         'plate_box': (gx1, gy1, gx2, gy2)
                                     }
                                 
-                                # co che voting: them vao buffer 15 lan gan nhat
+                                # co che weighted voting: luu (text, conf) va tinh tong confidence
                                 history = plate_history[track_id]
-                                history['buffer'].append(text)
+                                history['buffer'].append((text, conf))  # luu ca confidence
                                 if len(history['buffer']) > 15:
                                     history['buffer'].pop(0)
                                 
-                                # chon ket qua xuat hien nhieu nhat trong buffer
-                                most_common = max(set(history['buffer']), key=history['buffer'].count)
+                                # tinh tong confidence cho moi ket qua
+                                scores = {}
+                                for t, c in history['buffer']:
+                                    scores[t] = scores.get(t, 0) + c  # cong don confidence
+                                
+                                # chon ket qua co tong confidence cao nhat
+                                best_text = max(scores, key=scores.get)
+                                best_score = scores[best_text] / len([x for x in history['buffer'] if x[0] == best_text])
                                 
                                 # cap nhat text hien thi
-                                history['text'] = most_common
-                                history['conf'] = conf
+                                history['text'] = best_text
+                                history['conf'] = best_score  # confidence trung binh cua best_text
                                 history['plate_box'] = (gx1, gy1, gx2, gy2)
                             
                             # ve khung bien so
